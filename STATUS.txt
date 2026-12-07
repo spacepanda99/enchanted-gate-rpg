@@ -3,22 +3,54 @@ screenshot and was abandoned in favor of hand-verified visual-estimate colors, d
 
 style.json: draft, palette/identity/materials/lighting/camera/UI/motion authored.
 game.json: draft core loop authored (move, talk to NPC, pick up seed, open gate; explicitly relaxed/no-fail mode).
+  Updated for the mobile pivot: actions/mechanics/assumptions now describe the virtual joystick + interact
+  button alongside keyboard, rather than desktop-only input.
 assets.json: all assets procedural/primitive geometry; $0 fal spend so far, consistent with the ~$1 budget ceiling.
 case.json: generation still disabled/budget 0 -- no fal spend has happened or been authorized yet.
 
 app/: TypeScript + Vite + Three.js scaffolded and implemented.
-  - npm install: done (52 packages).
+  - npm install: done.
   - npx tsc --noEmit: clean.
-  - npx vitest run: 7/7 passing (seed-claim-once, gate-needs-seed gating, NPC idempotence,
-    stream-crossing collision, restart-clears-state, level-reachability).
-  - npx vite build: succeeds (503 KB JS, gzip 131 KB).
+  - npx vitest run: 16/16 passing (7 original gameplay-rule tests + 9 new joystick-math tests covering
+    deadzone, radius clamping, diagonal direction and the invalid-radius guard).
+  - npx vite build: succeeds (~506 KB JS, gzip ~132 KB).
   - npx vite dev server: starts and responds 200 on http://127.0.0.1:5174/.
 
-BLOCKER: could not complete the first-scene visual/gameplay checkpoint. The Claude-in-Chrome browser extension
-was not connected in this session, so the running dev server was never actually driven/played through a real
-browser from here -- only type-checked, unit-tested and build-checked. Visual identity match to the reference
-(style-direction.md's "first scene checkpoint") and an actual playthrough recording are still outstanding.
+Mobile support added (2026-12-07):
+  - New src/ui/joystick-math.ts (pure, unit-tested) + src/ui/touch-controls.ts (DOM virtual joystick + a
+    context-sensitive interact button, labelled "Talk"/"Take"/"Open" to match the current HUD prompt, hidden
+    when nothing is interactable).
+  - main.ts merges keyboard InputState with the touch controls each frame via a small Controls interface
+    (src/game/state.ts), so GameState itself stays input-source-agnostic; existing tests' fakeInput() already
+    satisfied that shape with no changes needed.
+  - index.html: viewport meta locked against pinch-zoom, safe-area-inset padding for notches, touch-action:
+    none on canvas/body to stop scroll/zoom gestures from fighting the joystick, 100dvh fallback for mobile
+    browser chrome resizing.
+  - scene.ts: renderer pixel ratio capped at min(devicePixelRatio, 2) to bound fragment cost on high-density
+    phone screens.
+  - game.json assumptions updated: mobile touch is now the primary target; desktop keyboard/mouse still works
+    in the same session.
 
-Next: either (a) the user opens http://127.0.0.1:5174/ themselves and reports back / records a clip, or
-(b) reconnect the Chrome extension and this session drives it directly: walk from spawn, cross a stepping-stone
-lane, talk to the NPC, pick up the seed, cross back, open the gate, confirm HUD prompts and restart button.
+GitHub + hosting (2026-12-07):
+  - Public repo created: https://github.com/spacepanda99/enchanted-gate-rpg (public repo, required for the
+    free GitHub Pages tier; confirmed with the user before creating it).
+  - .gitignore excludes node_modules/, dist/, production/fal/, and -- deliberately -- references/ and the
+    analysis_*.jpg diagnostic grids: the reference screenshot is third-party-sourced imagery (a phone
+    screenshot of a "Magnific" AI image-search result), not ours to redistribute publicly, so it stays local
+    only. Its provenance remains documented in case.json/style.json.
+  - .github/workflows/deploy.yml: on push to main, installs, runs tests, builds (app/), and deploys app/dist
+    to GitHub Pages via actions/deploy-pages. First run succeeded (build 19s, deploy 10s).
+  - GitHub Pages enabled with build_type=workflow via the GitHub API.
+  - Live URL, verified responding HTTP 200: https://spacepanda99.github.io/enchanted-gate-rpg/
+  - Local git identity was set repo-locally only (not --global) from the authenticated gh account
+    (spacepanda99's GitHub noreply email), since no git identity existed on this machine at all.
+
+BLOCKER (unchanged): the Claude-in-Chrome browser extension was not connected in this session, so no real
+browser or phone playthrough has been driven from here -- only type-checked, unit-tested, build-checked, and
+confirmed live/reachable over HTTP. Visual identity match to the reference and an actual touch playthrough
+(joystick drag, tap-to-interact, HUD prompts, restart) are still outstanding and should be checked on the
+user's own phone against the live URL above.
+
+Next: open https://spacepanda99.github.io/enchanted-gate-rpg/ on a phone and walk through the loop -- drag to
+cross a stepping-stone lane, talk to the NPC, take the seed, cross back, open the gate, confirm the HUD text
+and interact-button label track each step, then hit Restart.
