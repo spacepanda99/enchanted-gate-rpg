@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "id": "gate",
+      "role": "hero-interactive",
+      "representation": "procedural",
+      "notes": "Built from primitive geometry (torus/box lattice) in gate-gold material with emissive rim; no generation needed for a readable silhouette at this scope.",
+      "style_roles": ["gate-gold"],
+      "generation": "none"
+    },
+    {
+      "id": "ground-and-stream",
+      "role": "environment",
+      "representation": "procedural",
+      "notes": "Plane geometry with vertex-colored moss/stone patches; stream as a separate plane with a simple scrolling-noise shader for shimmer.",
+      "style_roles": ["moss-stone", "water-teal"],
+      "generation": "none"
+    },
+    {
+      "id": "trees-and-canopy",
+      "role": "environment",
+      "representation": "procedural",
+      "notes": "Instanced cylinder trunks + cone/sphere canopy clusters; canopy-green with a lighter highlight tone for dappled light.",
+      "style_roles": ["canopy-green"],
+      "generation": "none"
+    },
+    {
+      "id": "flower-clusters",
+      "role": "environment-detail",
+      "representation": "procedural",
+      "notes": "Small instanced cone/sphere clusters in the three flower hues, placed near the gate base per style.json identity notes.",
+      "style_roles": ["flower-red", "flower-pink", "flower-purple"],
+      "generation": "none"
+    },
+    {
+      "id": "player-and-npc",
+      "role": "characters",
+      "representation": "procedural",
+      "notes": "Simple capsule/primitive humanoid blockouts, distinct colors, for a minimal tech demo. Candidate for a future fal sprite/texture pass only if the ~$1 budget is spent and procedural blockouts read as too flat; not needed for first playable checkpoint.",
+      "style_roles": [],
+      "generation": "none"
+    }
+  ],
+  "budget_decision": "First playable build uses $0 of fal credit: every asset above is procedural/primitive geometry driven by style.json's palette and material notes. This keeps the demo inside the user's constrained fal budget by construction. fal generation stays available (see fal.md) as an optional later pass on a specific asset, only if authorized and only after checking current pricing, never assumed up front."
+}

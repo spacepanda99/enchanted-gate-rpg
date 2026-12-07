@@ -1,0 +1,24 @@
+Reference inspected (visual grid-overlay inspection; automated pixel palette sampling was unreliable on this
+screenshot and was abandoned in favor of hand-verified visual-estimate colors, documented in style.json/case.json).
+
+style.json: draft, palette/identity/materials/lighting/camera/UI/motion authored.
+game.json: draft core loop authored (move, talk to NPC, pick up seed, open gate; explicitly relaxed/no-fail mode).
+assets.json: all assets procedural/primitive geometry; $0 fal spend so far, consistent with the ~$1 budget ceiling.
+case.json: generation still disabled/budget 0 -- no fal spend has happened or been authorized yet.
+
+app/: TypeScript + Vite + Three.js scaffolded and implemented.
+  - npm install: done (52 packages).
+  - npx tsc --noEmit: clean.
+  - npx vitest run: 7/7 passing (seed-claim-once, gate-needs-seed gating, NPC idempotence,
+    stream-crossing collision, restart-clears-state, level-reachability).
+  - npx vite build: succeeds (503 KB JS, gzip 131 KB).
+  - npx vite dev server: starts and responds 200 on http://127.0.0.1:5174/.
+
+BLOCKER: could not complete the first-scene visual/gameplay checkpoint. The Claude-in-Chrome browser extension
+was not connected in this session, so the running dev server was never actually driven/played through a real
+browser from here -- only type-checked, unit-tested and build-checked. Visual identity match to the reference
+(style-direction.md's "first scene checkpoint") and an actual playthrough recording are still outstanding.
+
+Next: either (a) the user opens http://127.0.0.1:5174/ themselves and reports back / records a clip, or
+(b) reconnect the Chrome extension and this session drives it directly: walk from spawn, cross a stepping-stone
+lane, talk to the NPC, pick up the seed, cross back, open the gate, confirm HUD prompts and restart button.

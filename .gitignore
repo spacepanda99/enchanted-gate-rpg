@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+dist/
+production/fal/
+
+# Third-party-sourced reference image (not ours to redistribute) and throwaway diagnostic grids.
+references/
+analysis_grid.jpg
+analysis_crop_grid.jpg

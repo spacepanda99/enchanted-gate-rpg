@@ -1,0 +1,91 @@
+{
+  "status": "draft",
+  "anchors": [
+    {
+      "reference_id": "ref-001",
+      "notes": "Sole appearance/palette/materials/lighting authority. Mechanics are authored separately (see game.json); this image cannot establish gameplay rules."
+    }
+  ],
+  "palette": [
+    {
+      "role": "gate-gold",
+      "hex": "#C9A227",
+      "reference_id": "ref-001",
+      "origin": "visual-estimate",
+      "note": "Ornate wrought-iron gate, warm antique gold/brass, brighter on lit scrollwork and dimmer in recessed bar shadow. Automated pixel sampling at uv~[0.56,0.20] was attempted but was unstable (screenshot chrome + shadow variance); this value is hand-verified against the source image."
+    },
+    {
+      "role": "water-teal",
+      "hex": "#2F8F85",
+      "reference_id": "ref-001",
+      "origin": "visual-estimate",
+      "note": "Lily-pad stream, saturated blue-green, darker/more desaturated in shadowed reaches."
+    },
+    {
+      "role": "canopy-green",
+      "hex": "#6B8F3D",
+      "reference_id": "ref-001",
+      "origin": "visual-estimate",
+      "note": "Sunlit forest canopy above the gate; highlights trend toward a yellow-green near direct light."
+    },
+    {
+      "role": "moss-stone",
+      "hex": "#7D8A6E",
+      "reference_id": "ref-001",
+      "origin": "visual-estimate",
+      "note": "Grey stone path/boulders overgrown with moss; desaturated grey-green."
+    },
+    {
+      "role": "flower-red",
+      "hex": "#C23B2E",
+      "reference_id": "ref-001",
+      "origin": "visual-estimate",
+      "note": "Left-foreground red/orange flower cluster."
+    },
+    {
+      "role": "flower-pink",
+      "hex": "#D9688F",
+      "reference_id": "ref-001",
+      "origin": "visual-estimate",
+      "note": "Pink flower clusters flanking the gate."
+    },
+    {
+      "role": "flower-purple",
+      "hex": "#8673B8",
+      "reference_id": "ref-001",
+      "origin": "visual-estimate",
+      "note": "Lavender/purple flower cluster, right side, upper."
+    }
+  ],
+  "identity": [
+    "Single ornate golden wrought-iron arched gate as the central landmark, framed by two massive old-growth tree trunks",
+    "Gate is overgrown with ivy/moss along its top arch, standing ajar or closed as the interactive focal object",
+    "Narrow stone path crossing a lily-pad stream leads through the gate",
+    "Dense, tall forest canopy lets shafts of light through; no sky visible at ground level",
+    "Flower clusters (red, pink, purple) punctuate the undergrowth at the gate's base, not scattered generically"
+  ],
+  "materials": [
+    "Procedural/primitive 3D geometry for a cheap demo: gate = toon-shaded metal (gold, low roughness, high reflection highlight) with simple lattice/bar geometry, not a photoreal mesh",
+    "Stone/moss = matte, higher roughness, mottled green-grey vertex color or cheap noise texture",
+    "Water = flat shaded plane with teal color, simple animated ripple/shimmer shader, lily pads as flattened discs",
+    "Flowers = low-poly billboard or simple geometric clusters in the three accent hues, not individually modeled petals"
+  ],
+  "lighting": "Soft, warm directional key light simulating filtered forest sunlight, angled from above/behind the gate; cool ambient fill in shadow; no visible sky, light reads as dappled through canopy.",
+  "camera": "Third-person follow camera, moderate height behind the player character, framing the gate centered when approached; perspective projection.",
+  "ui": "Minimal HUD: small prompt text (e.g. 'Press E to talk / pick up / open') in a warm cream-on-dark-green panel, bottom-center; no inventory grid needed for this scope.",
+  "motion": "Simple idle/walk cycle for player and NPC; gate swings open on interaction; water ripple and leaf/light flicker as ambient motion.",
+  "nonnegotiables": [
+    "The gate is gold, ornate wrought-iron, and is the player's explicit interaction goal",
+    "A water feature (stream/pond with lily pads) crosses the approach path",
+    "Forest is dense and mossy; no open sky or generic flat ground plane",
+    "Red, pink and purple flower accents are present near the gate, not a single flat green ground"
+  ],
+  "avoid": [
+    "Bright cartoon daylight palette copied from the toolkit's example games",
+    "Photoreal gate/foliage assets bought or generated beyond the ~$1 budget; primitives and shaders should carry the identity"
+  ],
+  "deliberate_changes": [
+    "Reference is a single still photo with no camera motion or gameplay; viewpoint, player character, NPC, and interaction rules are authored fresh for a third-person playable scene",
+    "Palette values are hand-authored visual estimates rather than extracted pixel samples, due to unreliable automated sampling on this particular screenshot; documented in case.json and here rather than claimed as extracted"
+  ]
+}

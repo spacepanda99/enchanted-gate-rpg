@@ -1,0 +1,14 @@
+[
+  {
+    "reference_id": "ref-001",
+    "kind": "image",
+    "inspection": "metadata-read",
+    "size": [
+      1080,
+      2400
+    ],
+    "format": "JPEG",
+    "mode": "RGB",
+    "embedded_icc": true
+  }
+]

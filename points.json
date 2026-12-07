@@ -1,0 +1,9 @@
+[
+  {"role": "gate_gold", "uv": [0.56, 0.198], "radius": 12, "reference_id": "ref-001"},
+  {"role": "water_teal", "uv": [0.48, 0.529], "radius": 30, "reference_id": "ref-001"},
+  {"role": "canopy_green", "uv": [0.47, 0.096], "radius": 15, "reference_id": "ref-001"},
+  {"role": "moss_stone", "uv": [0.12, 0.437], "radius": 25, "reference_id": "ref-001"},
+  {"role": "flower_red", "uv": [0.08, 0.330], "radius": 20, "reference_id": "ref-001"},
+  {"role": "flower_pink", "uv": [0.85, 0.386], "radius": 25, "reference_id": "ref-001"},
+  {"role": "flower_purple", "uv": [0.87, 0.340], "radius": 20, "reference_id": "ref-001"}
+]

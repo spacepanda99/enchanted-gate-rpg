@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "title": "enchanted-gate-rpg",
+  "engine": "threejs",
+  "brief": "A small RPG demo: explore a mystical overgrown forest garden with an ornate golden gate, lily-pad stream, and mossy ruins. Core loop: walk around, talk to one NPC, pick up an item, open the gate. Minimal scope tech demo.",
+  "references": [
+    {
+      "id": "ref-001",
+      "kind": "image",
+      "priority": 1,
+      "role": "style-anchor",
+      "authority": ["appearance", "palette", "materials", "lighting", "atmosphere"],
+      "notes": "Phone screenshot of a Magnific AI image-search result: ornate gold wrought-iron arched gate, moss-covered stone, lily-pad stream, red/pink/purple flower clusters, deep forest canopy. Governs look only; mechanics (NPC, item, gate-open loop) are authored separately since a single still image cannot establish gameplay rules. Automated pixel-coordinate palette sampling was attempted (see sampled.json) but was destabilized by the screenshot's own UI chrome and heavy shadow variance in the source photo; final style.json palette values are hand-verified against the source image by direct visual inspection instead.",
+      "source": "5b3e6b4a-image.jpg",
+      "path": "references/ref-001-5b3e6b4a-image.jpg",
+      "sha256": "ce84d0016fd6d239b5db38cb9b05e00b2fcca44800b2ced844a276a43f5eafd0",
+      "inspection": "inspected"
+    }
+  ],
+  "generation": {
+    "enabled": false,
+    "budget_usd": 0
+  },
+  "notes": []
+}

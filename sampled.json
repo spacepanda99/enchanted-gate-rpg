@@ -1,0 +1,86 @@
+[
+  {
+    "role": "gate_gold",
+    "hex": "#c2c59f",
+    "uv": [
+      0.56,
+      0.198
+    ],
+    "sample_radius_px": 12,
+    "source_sha256": "ce84d0016fd6d239b5db38cb9b05e00b2fcca44800b2ced844a276a43f5eafd0",
+    "reference_id": "ref-001",
+    "note": "Median encoded RGB; review ICC/color interpretation before locking."
+  },
+  {
+    "role": "water_teal",
+    "hex": "#427359",
+    "uv": [
+      0.48,
+      0.529
+    ],
+    "sample_radius_px": 30,
+    "source_sha256": "ce84d0016fd6d239b5db38cb9b05e00b2fcca44800b2ced844a276a43f5eafd0",
+    "reference_id": "ref-001",
+    "note": "Median encoded RGB; review ICC/color interpretation before locking."
+  },
+  {
+    "role": "canopy_green",
+    "hex": "#585348",
+    "uv": [
+      0.47,
+      0.096
+    ],
+    "sample_radius_px": 15,
+    "source_sha256": "ce84d0016fd6d239b5db38cb9b05e00b2fcca44800b2ced844a276a43f5eafd0",
+    "reference_id": "ref-001",
+    "note": "Median encoded RGB; review ICC/color interpretation before locking."
+  },
+  {
+    "role": "moss_stone",
+    "hex": "#223427",
+    "uv": [
+      0.12,
+      0.437
+    ],
+    "sample_radius_px": 25,
+    "source_sha256": "ce84d0016fd6d239b5db38cb9b05e00b2fcca44800b2ced844a276a43f5eafd0",
+    "reference_id": "ref-001",
+    "note": "Median encoded RGB; review ICC/color interpretation before locking."
+  },
+  {
+    "role": "flower_red",
+    "hex": "#464233",
+    "uv": [
+      0.08,
+      0.33
+    ],
+    "sample_radius_px": 20,
+    "source_sha256": "ce84d0016fd6d239b5db38cb9b05e00b2fcca44800b2ced844a276a43f5eafd0",
+    "reference_id": "ref-001",
+    "note": "Median encoded RGB; review ICC/color interpretation before locking."
+  },
+  {
+    "role": "flower_pink",
+    "hex": "#283b2e",
+    "uv": [
+      0.85,
+      0.386
+    ],
+    "sample_radius_px": 25,
+    "source_sha256": "ce84d0016fd6d239b5db38cb9b05e00b2fcca44800b2ced844a276a43f5eafd0",
+    "reference_id": "ref-001",
+    "note": "Median encoded RGB; review ICC/color interpretation before locking."
+  },
+  {
+    "role": "flower_purple",
+    "hex": "#3d3860",
+    "uv": [
+      0.87,
+      0.34
+    ],
+    "sample_radius_px": 20,
+    "source_sha256": "ce84d0016fd6d239b5db38cb9b05e00b2fcca44800b2ced844a276a43f5eafd0",
+    "reference_id": "ref-001",
+    "note": "Median encoded RGB; review ICC/color interpretation before locking."
+  }
+]

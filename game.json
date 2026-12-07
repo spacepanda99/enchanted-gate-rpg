@@ -1,0 +1,67 @@
+{
+  "status": "draft",
+  "premise": "Explore a small overgrown forest garden, learn from the one spirit who tends it, find the seed that the gate responds to, and open the golden gate.",
+  "actions": [
+    "Move with WASD/arrow keys, or drag the on-screen virtual joystick on touch devices",
+    "Interact (E / click, or tap the on-screen button on touch devices) with the NPC, the item, and the gate when in range"
+  ],
+  "loop": {
+    "goal": "Reach and open the golden gate.",
+    "success": "Player holds the seed and interacts with the gate in range; gate swings open, light brightens, end-state message shown.",
+    "failure_or_pressure": "Explicitly relaxed mode: no timer, no health, no fail state. The only pressure is the player's own curiosity about what's through the gate.",
+    "restart": "In-game restart control resets player position, NPC dialogue flag, item world-presence and the gate to closed."
+  },
+  "mechanics": [
+    {
+      "name": "move",
+      "input": "WASD/arrow keys held, or virtual joystick deflected past its deadzone (mapped to the same 4-directional codes)",
+      "precondition": "none",
+      "state_mutation": "updates player position each fixed step, resolved against collision geometry (trees, rocks, stream banks)",
+      "feedback": "walk animation; camera follows",
+      "rejection": "movement into blocked geometry is clamped at the collision boundary; no position change beyond it"
+    },
+    {
+      "name": "talk_to_npc",
+      "input": "interact key/click while within npc interaction radius",
+      "precondition": "player within range of the NPC entity",
+      "state_mutation": "sets talkedToNpc = true (idempotent; repeat interaction just re-shows the line)",
+      "feedback": "dialogue panel shows the NPC's hint: the seed by the flowers opens the gate",
+      "rejection": "out of range: no panel; a small 'E' prompt only appears once in range"
+    },
+    {
+      "name": "pick_up_item",
+      "input": "interact key/click while within item pickup radius",
+      "precondition": "player within range of the seed entity AND seed not already collected",
+      "state_mutation": "sets hasSeed = true exactly once; removes the seed entity from the world",
+      "feedback": "pickup flash/sound; HUD seed icon lights up",
+      "rejection": "already collected: entity no longer exists in world, so re-triggering is impossible by construction"
+    },
+    {
+      "name": "open_gate",
+      "input": "interact key/click while within gate interaction radius",
+      "precondition": "player within range of the gate AND hasSeed == true",
+      "state_mutation": "sets gateOpen = true (one-way for the session); triggers gate swing-open animation and light/ambient brightening",
+      "feedback": "gate visibly swings open; 'The gate opens...' end-state message",
+      "rejection": "in range without hasSeed: shows 'The gate needs something to open' hint; no state change"
+    }
+  ],
+  "invariants": [
+    "NPC, seed and gate are stable-ID entities; talkedToNpc, hasSeed and gateOpen only ever transition false -> true within a session, never regress without an explicit restart",
+    "The seed can be picked up at most once per session (it is removed from the world on pickup, so duplicate pickup is structurally impossible, not merely blocked by a flag check)",
+    "hasSeed is boolean, not a counter, so it cannot go negative or exceed one",
+    "The gate-open interaction prompt shown in the UI is always consistent with the actual precondition (hasSeed); the UI never offers an action the state machine would reject",
+    "Spawn point, NPC, seed and gate are all mutually reachable by a walkable path across the stream (stepping stones/lily pads), verified by the level layout, not just visually implied",
+    "Restart clears talkedToNpc, hasSeed and gateOpen, restores the seed entity to the world, and returns the player to the spawn point"
+  ],
+  "levels": [
+    {
+      "source": "app/src/game/level.js (to be authored)",
+      "description": "Single small garden clearing: spawn point opposite the gate, a stream with two stepping-stone/lily-pad crossings, the NPC stationed near the stream, the seed nested in a flower cluster off the direct path, the gate as the far focal point. All four points of interest are reachable from spawn without leaving the walkable region."
+    }
+  ],
+  "assumptions": [
+    "The single reference image establishes appearance only (gate, stream, moss, flower clusters, dense canopy); it contains no gameplay information, so the NPC, seed, dialogue text and interaction rules above are authored fresh for this demo, not extracted from the image",
+    "Scope is intentionally a single small connected scene (per project budget: a minimal tech demo), not a multi-level game",
+    "Primary target is mobile touch (on-screen joystick + interact button, responsive viewport, capped device-pixel-ratio rendering); desktop keyboard/click input is retained and both work interchangeably in the same session"
+  ]
+}
